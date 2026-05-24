@@ -2,7 +2,7 @@ Summary:	Layer 2 Tunnelling Protocol Daemon (RFC 2661)
 Summary(pl.UTF-8):	Demon protokołu tunelowania warstwy 2 (L2TP, RFC 2661)
 Name:		xl2tpd
 Version:	1.3.11
-Release:	1
+Release:	2
 License:	GPL v2
 Group:		Networking/Daemons
 #Source0Download: https://github.com/xelerance/xl2tpd/releases
