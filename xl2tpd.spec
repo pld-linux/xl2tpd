@@ -1,18 +1,17 @@
 Summary:	Layer 2 Tunnelling Protocol Daemon (RFC 2661)
 Summary(pl.UTF-8):	Demon protokołu tunelowania warstwy 2 (L2TP, RFC 2661)
 Name:		xl2tpd
-Version:	1.3.11
-Release:	2
+Version:	1.3.20
+Release:	1
 License:	GPL v2
 Group:		Networking/Daemons
 #Source0Download: https://github.com/xelerance/xl2tpd/releases
 Source0:	https://github.com/xelerance/xl2tpd/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	46a881855ce928e86cda5ed1c8909c93
+# Source0-md5:	417e29981c59939fd69825d8550f4d65
 Source1:	%{name}.sysconfig
 Source2:	%{name}.init
 Source3:	%{name}.tmpfiles
 Patch0:		%{name}-build_flags.patch
-Patch1:		%{name}-control_crash.patch
 URL:		http://www.xelerance.com/software/xl2tpd/
 BuildRequires:	libpcap-devel
 BuildRequires:	rpmbuild(macros) >= 1.644
@@ -46,7 +45,6 @@ implementacjami IPsec, takimi jak Openswan.
 %prep
 %setup -q
 %patch -P0 -p1
-%patch -P1 -p1
 
 %build
 %{__make} \
@@ -60,7 +58,7 @@ rm -rf $RPM_BUILD_ROOT
 install -d $RPM_BUILD_ROOT/etc/{sysconfig,rc.d/init.d} \
 		$RPM_BUILD_ROOT/%{_sysconfdir}/%{name} \
 		$RPM_BUILD_ROOT/var/run/%{name} \
-		$RPM_BUILD_ROOT/usr/lib/tmpfiles.d
+		$RPM_BUILD_ROOT%{systemdtmpfilesdir}
 
 install doc/l2tp-secrets.sample $RPM_BUILD_ROOT/%{_sysconfdir}/%{name}/l2tp-secrets
 install doc/l2tpd.conf.sample $RPM_BUILD_ROOT/%{_sysconfdir}/%{name}/xl2tpd.conf
@@ -89,7 +87,7 @@ fi
 
 %files
 %defattr(644,root,root,755)
-%doc BUGS CREDITS CHANGES README.xl2tpd TODO contrib/pfc.README
+%doc BUGS CREDITS CHANGES README.md TODO contrib/pfc.README
 %attr(755,root,root) %{_bindir}/pfc
 %attr(755,root,root) %{_sbindir}/%{name}
 %attr(755,root,root) %{_sbindir}/%{name}-control
